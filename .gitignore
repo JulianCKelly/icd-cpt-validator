@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Env
+.env
+
+# IDE
+.idea/
+.vscode/
+
+# Data
+data/
+*.csv
+*.xlsx
+*.parquet
+*.db
+
+.DS_Store

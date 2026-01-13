@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1 class="mb-4">ICD/CPT Code Validator</h1>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.code.label(class="form-label") }}
+      {{ form.code(class="form-control") }}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+  </form>
+
+  {% if result %}
+    <div class="mt-4">
+      {% if result.error %}
+        <div class="alert alert-danger">{{ result.error }}</div>
+      {% else %}
+        <h4>Result</h4>
+        <ul class="list-group">
+          <li class="list-group-item"><strong>Type:</strong> {{ result.type }}</li>
+          <li class="list-group-item"><strong>Title:</strong> {{ result.title }}</li>
+          <li class="list-group-item"><strong>Description:</strong> {{ result.description }}</li>
+          <li class="list-group-item"><strong>Medicare Cost:</strong> {{ result.medicare_cost }}</li>
+          <li class="list-group-item"><strong>Private Insurer Range:</strong> {{ result.private_range }}</li>
+        </ul>
+
+        <form method="POST" class="mt-4">
+          {{ email_form.hidden_tag() }}
+          <input type="hidden" name="result" value="CPT Code: {{ result.title }}\nDescription: {{ result.description }}\nMedicare Cost: {{ result.medicare_cost }}\nPrivate Estimate: {{ result.private_range }}">
+          <div class="mb-3">
+            {{ email_form.email.label(class="form-label") }}
+            {{ email_form.email(class="form-control") }}
+          </div>
+          {{ email_form.send(class="btn btn-secondary") }}
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
